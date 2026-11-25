@@ -18,7 +18,7 @@
         // web worker
         PACKAGE_PATH = encodeURIComponent(location.pathname.substring(0, location.pathname.lastIndexOf('/')) + '/');
       }
-      var PACKAGE_NAME = '/tmp/html5/wasm/release/04-vehicle/data.bin';
+      var PACKAGE_NAME = '/tmp/b/html5/wasm/release/04-vehicle/data.bin';
       var REMOTE_PACKAGE_BASE = 'data.bin';
       var REMOTE_PACKAGE_NAME = Module['locateFile'] ? Module['locateFile'](REMOTE_PACKAGE_BASE, '') : REMOTE_PACKAGE_BASE;
       var REMOTE_PACKAGE_SIZE = metadata['remote_package_size'];
@@ -101,9 +101,9 @@ Module['FS_createPath']("/", "data", true, true);
             // canOwn this data in the filesystem, it is a slice into the heap that will never change
         Module['FS_createDataFile'](name, null, data, true, true, true);
           }
-          Module['removeRunDependency']('datafile_/tmp/html5/wasm/release/04-vehicle/data.bin');
+          Module['removeRunDependency']('datafile_/tmp/b/html5/wasm/release/04-vehicle/data.bin');
       }
-      Module['addRunDependency']('datafile_/tmp/html5/wasm/release/04-vehicle/data.bin');
+      Module['addRunDependency']('datafile_/tmp/b/html5/wasm/release/04-vehicle/data.bin');
 
       if (!Module['preloadResults']) Module['preloadResults'] = {};
 
@@ -123,6 +123,6 @@ Module['FS_createPath']("/", "data", true, true);
     }
 
     }
-    loadPackage({"files": [{"filename": "/data/0d97a12bf04d2854", "start": 0, "end": 285}, {"filename": "/data/175a744495f1e9e6", "start": 285, "end": 626}, {"filename": "/data/1e5699c954a7cd5b", "start": 626, "end": 244824}, {"filename": "/data/226f9480c71ffd1c", "start": 244824, "end": 491433}, {"filename": "/data/25005db2cec769d1.stream", "start": 491433, "end": 1585704}, {"filename": "/data/31aeac6263f51813", "start": 1585704, "end": 1585946}, {"filename": "/data/38a241efa2a33cae", "start": 1585946, "end": 1830261}, {"filename": "/data/3cc2f4d08873f0d6", "start": 1830261, "end": 2069337}, {"filename": "/data/59eab20db8fd7280", "start": 2069337, "end": 13340763}, {"filename": "/data/5f85a4535e0b940f", "start": 13340763, "end": 13611741}, {"filename": "/data/707d91f869594147", "start": 13611741, "end": 13612058}, {"filename": "/data/761287a68fafa7c8", "start": 13612058, "end": 13612609}, {"filename": "/data/b60e9e61ad41f206", "start": 13612609, "end": 13838173}], "remote_package_size": 13838173});
+    loadPackage({"files": [{"filename": "/data/0d97a12bf04d2854", "start": 0, "end": 285}, {"filename": "/data/175a744495f1e9e6", "start": 285, "end": 626}, {"filename": "/data/1e5699c954a7cd5b", "start": 626, "end": 244824}, {"filename": "/data/226f9480c71ffd1c", "start": 244824, "end": 491433}, {"filename": "/data/25005db2cec769d1.stream", "start": 491433, "end": 1585704}, {"filename": "/data/31aeac6263f51813", "start": 1585704, "end": 1585946}, {"filename": "/data/38a241efa2a33cae", "start": 1585946, "end": 1830261}, {"filename": "/data/3cc2f4d08873f0d6", "start": 1830261, "end": 2069337}, {"filename": "/data/59eab20db8fd7280", "start": 2069337, "end": 13340788}, {"filename": "/data/5f85a4535e0b940f", "start": 13340788, "end": 13611766}, {"filename": "/data/707d91f869594147", "start": 13611766, "end": 13612083}, {"filename": "/data/761287a68fafa7c8", "start": 13612083, "end": 13612634}, {"filename": "/data/b60e9e61ad41f206", "start": 13612634, "end": 13838198}], "remote_package_size": 13838198});
 
   })();
