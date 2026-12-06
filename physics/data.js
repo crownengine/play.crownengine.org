@@ -1,12 +1,12 @@
 
-  var Module = typeof Module != 'undefined' ? Module : {};
+  var Module = typeof Module !== 'undefined' ? Module : {};
 
   if (!Module['expectedDataFileDownloads']) Module['expectedDataFileDownloads'] = 0;
   Module['expectedDataFileDownloads']++;
   (() => {
     // Do not attempt to redownload the virtual filesystem data when in a pthread or a Wasm Worker context.
-    var isPthread = typeof ENVIRONMENT_IS_PTHREAD != 'undefined' && ENVIRONMENT_IS_PTHREAD;
-    var isWasmWorker = typeof ENVIRONMENT_IS_WASM_WORKER != 'undefined' && ENVIRONMENT_IS_WASM_WORKER;
+    var isPthread = typeof ENVIRONMENT_IS_PTHREAD !== 'undefined' && ENVIRONMENT_IS_PTHREAD;
+    var isWasmWorker = typeof ENVIRONMENT_IS_WASM_WORKER !== 'undefined' && ENVIRONMENT_IS_WASM_WORKER;
     if (isPthread || isWasmWorker) return;
     var isNode = globalThis.process && globalThis.process.versions && globalThis.process.versions.node && globalThis.process.type != 'renderer';
     async function loadPackage(metadata) {
@@ -18,7 +18,7 @@
         // web worker
         PACKAGE_PATH = encodeURIComponent(location.pathname.substring(0, location.pathname.lastIndexOf('/')) + '/');
       }
-      var PACKAGE_NAME = '/tmp/html5/wasm/release/01-physics/data.bin';
+      var PACKAGE_NAME = '/home/runner/work/_temp/play-packages/physics/data.bin';
       var REMOTE_PACKAGE_BASE = 'data.bin';
       var REMOTE_PACKAGE_NAME = Module['locateFile'] ? Module['locateFile'](REMOTE_PACKAGE_BASE, '') : REMOTE_PACKAGE_BASE;
       var REMOTE_PACKAGE_SIZE = metadata['remote_package_size'];
@@ -101,9 +101,9 @@ Module['FS_createPath']("/", "data", true, true);
             // canOwn this data in the filesystem, it is a slice into the heap that will never change
         Module['FS_createDataFile'](name, null, data, true, true, true);
           }
-          Module['removeRunDependency']('datafile_/tmp/html5/wasm/release/01-physics/data.bin');
+          Module['removeRunDependency']('datafile_/home/runner/work/_temp/play-packages/physics/data.bin');
       }
-      Module['addRunDependency']('datafile_/tmp/html5/wasm/release/01-physics/data.bin');
+      Module['addRunDependency']('datafile_/home/runner/work/_temp/play-packages/physics/data.bin');
 
       if (!Module['preloadResults']) Module['preloadResults'] = {};
 
@@ -123,6 +123,6 @@ Module['FS_createPath']("/", "data", true, true);
     }
 
     }
-    loadPackage({"files": [{"filename": "/data/0d97a12bf04d2854", "start": 0, "end": 285}, {"filename": "/data/175a744495f1e9e6", "start": 285, "end": 626}, {"filename": "/data/1e5699c954a7cd5b", "start": 626, "end": 245002}, {"filename": "/data/226f9480c71ffd1c", "start": 245002, "end": 491789}, {"filename": "/data/25005db2cec769d1.stream", "start": 491789, "end": 1586060}, {"filename": "/data/31aeac6263f51813", "start": 1586060, "end": 1586302}, {"filename": "/data/38a241efa2a33cae", "start": 1586302, "end": 1830790}, {"filename": "/data/3cc2f4d08873f0d6", "start": 1830790, "end": 2069946}, {"filename": "/data/59eab20db8fd7280", "start": 2069946, "end": 7635362}, {"filename": "/data/5f85a4535e0b940f", "start": 7635362, "end": 7906509}, {"filename": "/data/707d91f869594147", "start": 7906509, "end": 7906826}, {"filename": "/data/761287a68fafa7c8", "start": 7906826, "end": 7907655}, {"filename": "/data/b60e9e61ad41f206", "start": 7907655, "end": 8133298}], "remote_package_size": 8133298});
+    loadPackage({"files": [{"filename": "/data/0d97a12bf04d2854", "start": 0, "end": 285}, {"filename": "/data/175a744495f1e9e6", "start": 285, "end": 626}, {"filename": "/data/1e5699c954a7cd5b", "start": 626, "end": 244999}, {"filename": "/data/226f9480c71ffd1c", "start": 244999, "end": 491769}, {"filename": "/data/25005db2cec769d1.stream", "start": 491769, "end": 1586040}, {"filename": "/data/31aeac6263f51813", "start": 1586040, "end": 1586282}, {"filename": "/data/38a241efa2a33cae", "start": 1586282, "end": 1830767}, {"filename": "/data/3cc2f4d08873f0d6", "start": 1830767, "end": 2069923}, {"filename": "/data/59eab20db8fd7280", "start": 2069923, "end": 7635720}, {"filename": "/data/5f85a4535e0b940f", "start": 7635720, "end": 7906865}, {"filename": "/data/707d91f869594147", "start": 7906865, "end": 7907182}, {"filename": "/data/761287a68fafa7c8", "start": 7907182, "end": 7908011}, {"filename": "/data/b60e9e61ad41f206", "start": 7908011, "end": 8133654}], "remote_package_size": 8133654});
 
   })();

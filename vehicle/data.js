@@ -1,12 +1,12 @@
 
-  var Module = typeof Module != 'undefined' ? Module : {};
+  var Module = typeof Module !== 'undefined' ? Module : {};
 
   if (!Module['expectedDataFileDownloads']) Module['expectedDataFileDownloads'] = 0;
   Module['expectedDataFileDownloads']++;
   (() => {
     // Do not attempt to redownload the virtual filesystem data when in a pthread or a Wasm Worker context.
-    var isPthread = typeof ENVIRONMENT_IS_PTHREAD != 'undefined' && ENVIRONMENT_IS_PTHREAD;
-    var isWasmWorker = typeof ENVIRONMENT_IS_WASM_WORKER != 'undefined' && ENVIRONMENT_IS_WASM_WORKER;
+    var isPthread = typeof ENVIRONMENT_IS_PTHREAD !== 'undefined' && ENVIRONMENT_IS_PTHREAD;
+    var isWasmWorker = typeof ENVIRONMENT_IS_WASM_WORKER !== 'undefined' && ENVIRONMENT_IS_WASM_WORKER;
     if (isPthread || isWasmWorker) return;
     var isNode = globalThis.process && globalThis.process.versions && globalThis.process.versions.node && globalThis.process.type != 'renderer';
     async function loadPackage(metadata) {
@@ -18,7 +18,7 @@
         // web worker
         PACKAGE_PATH = encodeURIComponent(location.pathname.substring(0, location.pathname.lastIndexOf('/')) + '/');
       }
-      var PACKAGE_NAME = '/tmp/html5/wasm/release/04-vehicle/data.bin';
+      var PACKAGE_NAME = '/home/runner/work/_temp/play-packages/vehicle/data.bin';
       var REMOTE_PACKAGE_BASE = 'data.bin';
       var REMOTE_PACKAGE_NAME = Module['locateFile'] ? Module['locateFile'](REMOTE_PACKAGE_BASE, '') : REMOTE_PACKAGE_BASE;
       var REMOTE_PACKAGE_SIZE = metadata['remote_package_size'];
@@ -101,9 +101,9 @@ Module['FS_createPath']("/", "data", true, true);
             // canOwn this data in the filesystem, it is a slice into the heap that will never change
         Module['FS_createDataFile'](name, null, data, true, true, true);
           }
-          Module['removeRunDependency']('datafile_/tmp/html5/wasm/release/04-vehicle/data.bin');
+          Module['removeRunDependency']('datafile_/home/runner/work/_temp/play-packages/vehicle/data.bin');
       }
-      Module['addRunDependency']('datafile_/tmp/html5/wasm/release/04-vehicle/data.bin');
+      Module['addRunDependency']('datafile_/home/runner/work/_temp/play-packages/vehicle/data.bin');
 
       if (!Module['preloadResults']) Module['preloadResults'] = {};
 
@@ -123,6 +123,6 @@ Module['FS_createPath']("/", "data", true, true);
     }
 
     }
-    loadPackage({"files": [{"filename": "/data/0d97a12bf04d2854", "start": 0, "end": 285}, {"filename": "/data/175a744495f1e9e6", "start": 285, "end": 626}, {"filename": "/data/1e5699c954a7cd5b", "start": 626, "end": 244907}, {"filename": "/data/226f9480c71ffd1c", "start": 244907, "end": 491599}, {"filename": "/data/25005db2cec769d1.stream", "start": 491599, "end": 1585870}, {"filename": "/data/31aeac6263f51813", "start": 1585870, "end": 1586112}, {"filename": "/data/38a241efa2a33cae", "start": 1586112, "end": 1830508}, {"filename": "/data/3cc2f4d08873f0d6", "start": 1830508, "end": 2069664}, {"filename": "/data/59eab20db8fd7280", "start": 2069664, "end": 15828985}, {"filename": "/data/5f85a4535e0b940f", "start": 15828985, "end": 16100042}, {"filename": "/data/707d91f869594147", "start": 16100042, "end": 16100359}, {"filename": "/data/761287a68fafa7c8", "start": 16100359, "end": 16101125}, {"filename": "/data/b60e9e61ad41f206", "start": 16101125, "end": 16326768}], "remote_package_size": 16326768});
+    loadPackage({"files": [{"filename": "/data/0d97a12bf04d2854", "start": 0, "end": 285}, {"filename": "/data/175a744495f1e9e6", "start": 285, "end": 626}, {"filename": "/data/1e5699c954a7cd5b", "start": 626, "end": 244906}, {"filename": "/data/226f9480c71ffd1c", "start": 244906, "end": 491588}, {"filename": "/data/25005db2cec769d1.stream", "start": 491588, "end": 1585859}, {"filename": "/data/31aeac6263f51813", "start": 1585859, "end": 1586101}, {"filename": "/data/38a241efa2a33cae", "start": 1586101, "end": 1830498}, {"filename": "/data/3cc2f4d08873f0d6", "start": 1830498, "end": 2069654}, {"filename": "/data/59eab20db8fd7280", "start": 2069654, "end": 15829338}, {"filename": "/data/5f85a4535e0b940f", "start": 15829338, "end": 16100394}, {"filename": "/data/707d91f869594147", "start": 16100394, "end": 16100711}, {"filename": "/data/761287a68fafa7c8", "start": 16100711, "end": 16101477}, {"filename": "/data/b60e9e61ad41f206", "start": 16101477, "end": 16327120}], "remote_package_size": 16327120});
 
   })();
